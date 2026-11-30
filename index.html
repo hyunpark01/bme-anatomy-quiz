@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>의공학기반 해부생리학 기말 예상문제</title>
+<style>
+  :root{
+    --navy:#1f3864; --navy2:#2e5490; --red:#c00000; --gold:#bf9000;
+    --bg:#f4f6fa; --card:#ffffff; --line:#dbe2ee; --txt:#1c2430; --muted:#6b7787;
+    --green:#1f7a45; --greenbg:#eaf6ee; --redbg:#fdecec;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.5;
+    padding-bottom:env(safe-area-inset-bottom);
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px 100px}
+  header{
+    background:linear-gradient(135deg,#1f3864,#2e5490); color:#fff;
+    padding:16px 14px 14px; position:sticky; top:0; z-index:20;
+    box-shadow:0 2px 10px rgba(20,30,60,.18);
+  }
+  .htop{max-width:680px;margin:0 auto;display:flex;align-items:flex-start;gap:10px}
+  .htitle{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+  .hsub{font-size:11px;opacity:.82;margin-top:3px}
+  .resetBtn{
+    margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);
+    border-radius:8px;font-size:11px;padding:7px 9px;font-family:inherit;cursor:pointer
+  }
+  .bar{height:5px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:11px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:#ffd166;border-radius:99px;transition:width .25s}
+  .stats{display:flex;gap:12px;font-size:11px;margin-top:7px;opacity:.95;flex-wrap:wrap}
+  .stats b{font-size:12px}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#41506b;border-radius:99px;
+    padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap
+  }
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px;
+    box-shadow:0 1px 3px rgba(28,40,64,.05);margin-top:12px
+  }
+  .qmeta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:9px;flex-wrap:wrap}
+  .pill{background:#eef2f9;color:#33507d;border-radius:99px;padding:3px 8px;font-weight:700}
+  .star{color:var(--gold);font-weight:800}
+  .qtext{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.2px;margin:2px 0 14px}
+
+  .opt{
+    display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+    background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:11px 12px;
+    font-size:14px;line-height:1.45;font-family:inherit;color:var(--txt);cursor:pointer;margin-bottom:8px;
+    transition:border-color .15s,background .15s,transform .06s
+  }
+  .opt:active{transform:scale(.995)}
+  .opt .num{
+    flex:0 0 22px;height:22px;border-radius:50%;background:#eef2f9;color:#33507d;
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px
+  }
+  .opt.correct{border-color:#39a06a;background:var(--greenbg)}
+  .opt.correct .num{background:#39a06a;color:#fff}
+  .opt.wrong{border-color:#d9534f;background:var(--redbg)}
+  .opt.wrong .num{background:#d9534f;color:#fff}
+  .opt.dim{opacity:.62}
+  .opt:disabled{cursor:default}
+
+  .exp{margin-top:12px;border-radius:11px;padding:12px 13px;font-size:13.5px;line-height:1.6;display:none}
+  .exp.show{display:block}
+  .exp.ok{background:var(--greenbg);border-left:4px solid #2e8b57}
+  .exp.no{background:var(--redbg);border-left:4px solid #c00000}
+  .exp .t{font-weight:800;margin-bottom:5px}
+  .exp .why{color:#33404f}
+
+  .navrow{display:flex;gap:9px;margin-top:14px}
+  .btn{
+    flex:1;border-radius:11px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;
+    font-size:14px;font-weight:700;padding:13px 10px;font-family:inherit;cursor:pointer
+  }
+  .btn.ghost{background:#fff;color:var(--navy)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.wide{flex:0 0 100%}
+
+  .done{text-align:center;padding:26px 18px}
+  .done .big{font-size:34px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+  .done .msg{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .done .btns{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+  .done .btns .btn{flex:1 1 45%}
+
+  .foot{font-size:11px;color:#8a94a4;text-align:center;margin-top:16px;line-height:1.6}
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));
+    background:#1c2430;color:#fff;font-size:12.5px;padding:10px 15px;border-radius:99px;
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;white-space:nowrap
+  }
+  .toast.show{opacity:.95}
+</style>
+</head>
+<body>
+<header>
+  <div class="htop">
+    <div>
+      <div class="htitle">의공학기반 해부생리학 · 기말 예상문제</div>
+      <div class="hsub">5지선다 35문항 · 즉시 채점 · 틀린 문제만 다시 풀기</div>
+    </div>
+    <button class="resetBtn" id="resetBtn" type="button">기록 초기화</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="stats">
+    <span>진행 <b id="statDone">0</b>/<b id="statTotal">35</b></span>
+    <span>정답 <b id="statRight">0</b></span>
+    <span>오답 <b id="statWrong">0</b></span>
+    <span>정답률 <b id="statRate">-</b></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div id="app"></div>
+  <p class="foot">★ 표시는 교수님이 강의자료 PDF에 직접 별을 그린 곳에서 나온 문항입니다.<br>최종 판단은 강의자료 원본을 기준으로 하세요.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const UNITS = [
+  {id:'all',  name:'전체'},
+  {id:'cell', name:'세포·조직'},
+  {id:'mem',  name:'세포막 이동'},
+  {id:'neuro',name:'신경·활동전위'},
+  {id:'auto', name:'자율신경'},
+  {id:'sens', name:'감각신경계'},
+  {id:'motor',name:'운동신경계'}
+];
+
+const QUESTIONS = [
+/* ---------------- 세포·조직 (4) ---------------- */
+{u:'cell', s:false, q:'세포소기관과 기능의 연결이 옳지 않은 것은?',
+ o:['골지체 — 소포체에서 받은 단백질을 기능에 맞는 형태로 저장한다',
+    '리소좀 — 식세포작용으로 해로운 박테리아를 파괴한다',
+    '미토콘드리아 — 지질과 스테로이드를 합성한다',
+    '과립세포질세망 — 단백질을 합성해 골지체로 수송한다',
+    '핵소체 — RNA를 합성해 리보소체를 형성한다'],
+ a:2, e:'지질·스테로이드 합성은 무과립세포질세망(sER)입니다. 미토콘드리아는 세포 복구·이동·생식에 필요한 에너지의 95%를 ATP로 공급합니다.'},
+
+{u:'cell', s:false, q:'핵 안에서 RNA를 합성해 리보소체를 형성하는 구조는?',
+ o:['핵소체(nucleolus)','염색질(chromatin)','골지체','과립세포질세망','리소좀'],
+ a:0, e:'핵소체는 핵 안에서 섬유성 물질로 구성된 둥근 구조로 RNA를 합성해 리보소체를 형성합니다. 염색질은 DNA를 포함한 설계도 역할, 골지체는 단백질의 가공·저장입니다.'},
+
+{u:'cell', s:false, q:'근육조직에 대한 설명으로 옳은 것은?',
+ o:['골격근은 불수의근이다','심장근에는 사이원판이 없다','민무늬근은 다핵 구조이다',
+    '심장근은 무늬가 있으며 불수의근이다','민무늬근은 수축력이 없다'],
+ a:3, e:'골격근만 수의근(다핵·무늬 O)입니다. 심장근은 무늬 O + 불수의근 + 사이원판, 민무늬근은 무늬 X·불수의근이지만 수축력은 있습니다.'},
+
+{u:'cell', s:false, q:'상피조직의 특징으로 거리가 먼 것은?',
+ o:['세포 배열 간격이 거의 없다','세포분열이 활발해 피부 재생에 관여한다','흡수와 분비 기능을 한다',
+    '신체에서 가장 많이 볼 수 있는 조직이다','말초신경이 분포한다'],
+ a:3, e:'신체 전반에서 가장 많이 볼 수 있는 조직은 결합조직입니다. 상피조직은 표면을 둘러싸 보호·감각·흡수·분비를 담당합니다.'},
+
+/* ---------------- 세포막 물질이동 (6) ---------------- */
+{u:'mem', s:true, q:'포도당이 세포막을 통과하는 방식으로 가장 옳은 것은?',
+ o:['지질층을 통한 단순확산','운반체(carrier)를 이용한 촉진확산','ATP를 직접 사용하는 1차 능동이동',
+    '이온통로를 통한 통로확산','수용체를 통한 세포내이입'],
+ a:1, e:'포도당·아미노산은 수용성이고 분자량이 커서 운반체를 이용한 촉진확산으로 이동합니다(특이성 있음). 지용성 물질이 단순확산, 이온이 통로확산입니다.'},
+
+{u:'mem', s:true, q:'2차 능동이동에 대한 설명으로 가장 옳은 것은?',
+ o:['ATP를 직접 분해해 물질을 운반한다','농도경사를 따라 물질이 이동한다',
+    '1차 능동이동의 결과로 만들어진 Na+ 농도경사를 이용한다','운반체 없이 지질층을 통과한다',
+    '항상 서로 반대 방향으로만 물질이 이동한다'],
+ a:2, e:'2차 능동은 ATP를 직접 쓰지 않고, Na+/K+ pump가 만든 Na+ 농도경사를 에너지로 사용합니다. 같은 방향이면 cotransport, 반대 방향이면 countertransport입니다.'},
+
+{u:'mem', s:false, q:'Na+/K+ pump에 대한 설명으로 옳지 않은 것은?',
+ o:['ATP를 소모한다','Na+ 3개를 세포 밖으로 내보낸다','K+ 2개를 세포 안으로 들인다',
+    '농도경사를 없애 평형상태를 만든다','세포막전위 형성에 기여한다'],
+ a:3, e:'pump는 Na+·K+의 농도경사를 안정하게 유지합니다(없애는 것이 아님). Na+:K+ = 3:2로 움직이며 ATP를 계속 소모합니다.'},
+
+{u:'mem', s:false, q:'체액 구획에 대한 설명으로 옳은 것은?',
+ o:['세포외액은 혈장이 80%를 차지한다','세포내액의 주된 양이온은 Na+이다',
+    '세포외액의 주된 음이온은 Cl-이다','간질액은 세포내액에 포함된다',
+    '세포외액은 세포의 외환경이다'],
+ a:2, e:'세포외액 = 혈장 20% + 간질액 80%, 주된 양이온 Na+·주된 음이온 Cl-. 세포내액은 K+가 주된 양이온이며 단백질·인산이 주된 음이온입니다.'},
+
+{u:'mem', s:false, q:'항상성 조절 기전의 순서로 옳은 것은?',
+ o:['감각수용기 → 원심성 뉴런 → 중추 → 구심성 뉴런 → 실행기',
+    '감각수용기 → 구심성 뉴런 → 중추 → 원심성 뉴런 → 실행기',
+    '중추 → 감각수용기 → 구심성 뉴런 → 실행기 → 원심성 뉴런',
+    '감각수용기 → 중추 → 구심성 뉴런 → 원심성 뉴런 → 실행기',
+    '실행기 → 감각수용기 → 중추 → 원심성 뉴런 → 구심성 뉴런'],
+ a:1, e:'감각수용기(receptor) → 구심성 뉴런(afferent, 들신경) → 반사중추(CNS) → 원심성 뉴런(efferent, 날신경) → 실행기(effector) 순서입니다.'},
+
+{u:'mem', s:false, q:'항상성 조절 기전은 무엇이며, 그 이유로 옳은 것은?',
+ o:['양성 되먹임 — 변화와 같은 방향으로 작용해 반응을 증폭시킨다',
+    '음성 되먹임 — 변화의 반대 방향으로 작용해 set point로 되돌린다',
+    '양성 되먹임 — set point를 새로 설정한다',
+    '음성 되먹임 — 자극을 차단해 반응을 멈춘다',
+    '되먹임 없이 신경계가 일방적으로 명령한다'],
+ a:1, e:'항상성은 음성 되먹임(negative feedback)으로 유지됩니다. 체온이 올라가면 떨어뜨리는 방향, 혈압이 낮아지면 올리는 방향으로 작용합니다.'},
+
+/* ---------------- 신경·활동전위 (6) ---------------- */
+{u:'neuro', s:true, q:'활동전위의 탈분극에 대한 설명으로 옳은 것은?',
+ o:['K+가 세포 밖으로 유출되어 일어난다','Na+가 세포 안으로 유입되어 일어난다',
+    'Ca2+가 세포 안으로 유입되어 일어난다','Na+ 통로가 닫히면서 일어난다',
+    '막전위가 -70 mV보다 더 낮아진다'],
+ a:1, e:'탈분극은 막전위 의존성 Na+ 통로가 열려 Na+가 밖에서 안으로 유입되면서 안쪽 전위가 상승하는 변화입니다. K+ 유출은 재분극, 더 낮아지는 것은 과분극입니다.'},
+
+{u:'neuro', s:true, q:'활동전위의 재분극에 대한 설명으로 옳은 것은?',
+ o:['Na+ 투과도가 증가하고 K+ 투과도가 감소한다','Na+ 투과도가 감소하고 K+ 투과도가 증가한다',
+    'Ca2+ 통로가 열려 Ca2+가 유입된다','Na+ 통로가 다시 열려 Na+가 유입된다',
+    '막전위가 역치까지 계속 상승한다'],
+ a:1, e:'재분극에서는 Na+ 투과도가 감소(통로 불활성)하고 K+ 투과도가 증가해 K+가 세포 밖으로 나가며 K+ 평형전위 쪽으로 회복됩니다.'},
+
+{u:'neuro', s:false, q:'자극의 세기가 커질 때 감각신경에서 나타나는 변화로 옳은 것은?',
+ o:['활동전위의 크기가 커진다','활동전위의 발생 빈도가 증가한다','안정막전위가 더 음전위가 된다',
+    '활동전위의 전도 속도가 빨라진다','역치가 낮아진다'],
+ a:1, e:'활동전위는 역치 이상이면 언제나 일정한 크기로 발생합니다. 그래서 자극의 세기는 발생 빈도로 표현됩니다(빈도 부호화).'},
+
+{u:'neuro', s:false, q:'절대불응기에 대한 설명으로 옳은 것은?',
+ o:['역치 이상의 자극이면 새 활동전위가 발생한다','Na+ 통로가 불활성 상태여서 새 활동전위가 발생하지 않는다',
+    'K+ 통로가 닫혀 재분극이 일어나지 않는다','과분극 상태를 말한다',
+    '활동전위의 전도 속도가 가장 빠른 시기이다'],
+ a:1, e:'절대불응기는 Na+ 통로의 활성문이 닫혀 불활성인 상태로, 어떤 강한 자극에도 새 활동전위가 생기지 않습니다. 역치 이상 자극에 반응하는 것은 상대불응기입니다.'},
+
+{u:'neuro', s:false, q:'활동전위가 처음 시작되는 부위는?',
+ o:['수상돌기 끝','세포체 핵막','축삭둔덕(axon hillock)','축삭 말단','랑비에 결절'],
+ a:2, e:'축삭둔덕에는 막전위 의존성 Na+ 통로가 많아 역치에 쉽게 도달하므로 활동전위가 여기서 시작해 축삭을 따라 말단으로 전도됩니다.'},
+
+{u:'neuro', s:false, q:'시냅스 신호전달에 대한 설명으로 옳지 않은 것은?',
+ o:['시냅스 간극은 20~30 nm이다','Ca2+ 유입량에 비례해 신경전달물질이 분비된다',
+    '신경전달물질에 따라 흥분 또는 억제 신호가 형성된다','신경전달물질은 시냅스후 세포막의 수용체에 작용한다',
+    '활동전위가 시냅스 간극을 전기적으로 직접 통과한다'],
+ a:4, e:'화학적 시냅스는 간극(20~30 nm)이 떨어져 있어 전기적으로 직접 통과하지 못하고 신경전달물질이 매개합니다.'},
+
+/* ---------------- 자율신경 (7) ---------------- */
+{u:'auto', s:false, q:'교감신경계에 대한 설명으로 옳지 않은 것은?',
+ o:['T1~L2 척수에서 시작한다','신경절이 척수 가까이에 위치한다','절후신경섬유가 절전보다 짧다',
+    '집단방출(mass discharge)이 일어난다','싸우거나 도망가는(fight-or-flight) 반응과 관련된다'],
+ a:2, e:'교감은 신경절이 척수 가까이 있어 절전이 짧고 절후가 길게 장기까지 뻗습니다. 짧은 절후는 부교감의 특징입니다.'},
+
+{u:'auto', s:false, q:'부교감신경계에 대한 설명으로 옳지 않은 것은?',
+ o:['III·VII·IX·X 뇌신경과 S2~4에서 시작한다','미주신경이 전체 부교감섬유의 약 75%를 차지한다',
+    '신경절이 각 장기 근처나 장기 벽에 위치한다','여러 장기를 동시에 집단적으로 흥분시킨다',
+    '휴식·소화에 관여해 에너지를 보전한다'],
+ a:3, e:'집단방출은 교감신경의 특징입니다. 부교감은 각 장기에서 독립적으로 조절됩니다.'},
+
+{u:'auto', s:true, q:'교감신경과 부교감신경의 절전신경섬유 말단에서 분비되어 자율신경절에서 작용하는 전달물질과 수용기는?',
+ o:['노르에피네프린 — 아드레날린성 수용기','아세틸콜린 — 니코틴 수용기',
+    '아세틸콜린 — 무스카린 수용기','에피네프린 — α1 수용기','도파민 — D2 수용기'],
+ a:1, e:'교감·부교감 모두 절전섬유는 아세틸콜린(ACh)을 분비하고, 자율신경절의 효과기에는 니코틴 수용기가 분포합니다.'},
+
+{u:'auto', s:true, q:'부교감신경의 절후신경섬유가 분포하는 효과기세포의 수용기로 옳은 것은?',
+ o:['니코틴 수용기','무스카린 수용기','α1 수용기','β2 수용기','아드레날린성 수용기'],
+ a:1, e:'부교감 절후섬유가 분포하는 모든 효과기세포에는 무스카린 수용기가 있습니다. 니코틴은 절전(자율신경절)입니다.'},
+
+{u:'auto', s:false, q:'α1 수용기와 β2 수용기의 작용에 대한 설명으로 옳은 것은?',
+ o:['둘 다 혈관을 수축시킨다','α1은 혈관 수축, β2는 혈관 이완을 일으킨다',
+    'α1은 이완, β2는 수축을 일으킨다','둘 다 위장관을 이완시킨다',
+    '수용기의 작용은 분포와 무관하게 항상 같다'],
+ a:1, e:'α1은 혈관·위장관 수축, β2는 혈관·위장관·기관지 이완입니다. 장기마다 우세한 수용기가 달라 반응이 결정됩니다(신장·위장은 α, 골격근 혈관은 β2 우세).'},
+
+{u:'auto', s:false, q:'혈압이 감소할 때 나타나는 압감수기(baroreceptor) 반사로 옳은 것은?',
+ o:['교감 흥분성 증가, 부교감 흥분성 증가','교감 흥분성 증가, 부교감 흥분성 감소 → 혈압 상승',
+    '교감 흥분성 감소, 부교감 흥분성 증가 → 혈압 하강','교감·부교감 모두 감소',
+    '반사중추는 대뇌겉질이다'],
+ a:1, e:'혈압 감소 → 대동맥·경동맥 압감수기가 감지 → 혈압조절중추(뇌간) → 교감 증가·부교감 감소 → 심박수·심박출량 증가 → 혈압 상승.'},
+
+{u:'auto', s:false, q:'자율신경계의 전달물질과 뉴런 이름의 연결로 옳은 것은?',
+ o:['아세틸콜린 분비 섬유 — 아드레날린성 뉴런','노르에피네프린 분비 섬유 — 콜린성 뉴런',
+    '아세틸콜린 분비 섬유 — 콜린성 뉴런, 노르에피네프린 분비 섬유 — 아드레날린성 뉴런',
+    '도파민 분비 섬유 — 콜린성 뉴런','에피네프린 분비 섬유 — 무스카린성 뉴런'],
+ a:2, e:'아세틸콜린을 분비하는 신경섬유가 콜린성 뉴런, 노르에피네프린을 분비하는 섬유가 아드레날린성 뉴런입니다.'},
+
+/* ---------------- 감각신경계 (6) ---------------- */
+{u:'sens', s:true, q:'통증과 온도 감각을 전달하는 특정 상행로에 대한 설명으로 옳은 것은?',
+ o:['후주로이며 연수에서 교차한다','전외측로이며 척수에서 교차한다','전외측로이며 연수에서 교차한다',
+    '후주로이며 척수에서 교차한다','교차하지 않고 같은 쪽으로 올라간다'],
+ a:1, e:'통증·온도는 전외측로(anterolateral pathway)를 통해 척수에서 교차해 반대편 앞가쪽으로 올라갑니다. 촉각·압각·진동·위치는 후주로로 연수에서 교차합니다.'},
+
+{u:'sens', s:true, q:'후주로(dorsal column)–내측섬유로가 담당하는 감각이 아닌 것은?',
+ o:['촉각','압각','피부의 진동','위치감각','통증과 온도'],
+ a:4, e:'후주로는 촉각·압각·진동·위치감각을 전달합니다. 통증과 온도는 전외측로가 담당합니다.'},
+
+{u:'sens', s:true, q:'온도감각에 대한 설명으로 옳지 않은 것은?',
+ o:['15℃ 이하에서는 통각수용기가 자극된다','45℃ 이상에서는 통각수용기가 자극된다',
+    '열수용기는 통각수용기보다 빨리 적응한다','같은 온도에 오래 노출되면 감각이 예민해진다',
+    '냉각수용기와 온각수용기가 있다'],
+ a:3, e:'같은 온도에 오래 노출되면 적응이 일어나 감각이 둔해집니다. 15℃ 이하·45℃ 이상은 통각수용기가 자극되어 통증을 유발합니다.'},
+
+{u:'sens', s:false, q:'통증에 대한 설명으로 옳지 않은 것은?',
+ o:['통각과민은 유해자극에 과한 통증을 느끼는 상태이다','이질통은 무해자극에도 통증이 유발되는 상태이다',
+    '연관통은 내장통이 피부의 특정 부위 통증처럼 느껴지는 것이다','모르핀은 내인성 아편제이다',
+    '관문조절가설에서 촉각(Aβ)은 관문을 닫아 통증을 줄인다'],
+ a:3, e:'모르핀은 외인성 아편제입니다. 내인성 아편제는 엔도르핀·엔케팔린이며 PAG가 통증 조절의 제어센터 역할을 합니다.'},
+
+{u:'sens', s:false, q:'가까운 곳을 볼 때 나타나는 변화로 옳은 것은?',
+ o:['섬모체근 이완, 걸이인대 팽팽, 수정체 납작','섬모체근 수축, 걸이인대 이완, 수정체 볼록',
+    '섬모체근 수축, 걸이인대 팽팽, 수정체 납작','홍채 이완, 동공 확대','교감신경이 조절한다'],
+ a:1, e:'가까운 곳을 볼 때는 섬모체근이 수축하고 걸이인대가 이완되어 수정체가 볼록해지며 굴절률이 커집니다(부교감 조절).'},
+
+{u:'sens', s:false, q:'소리의 높낮이(주파수)가 결정되는 방식으로 옳은 것은?',
+ o:['진동의 폭에 따라 결정된다','털세포의 수에 따라 결정된다','바닥막에서 공명하는 부위에 따라 결정된다',
+    '이석의 무게에 따라 결정된다','고막의 두께에 따라 결정된다'],
+ a:2, e:'안뜰창 쪽 바닥막은 고주파(고음), 달팽이구멍 쪽은 저주파(저음)에 반응합니다. 소리의 세기는 진동의 폭에 따라 섬모가 꺾이는 정도로 결정됩니다.'},
+
+/* ---------------- 운동신경계 (6) ---------------- */
+{u:'motor', s:false, q:'γ-motor neuron에 대한 설명으로 옳은 것은?',
+ o:['방추외근섬유를 지배한다','실제 근육 수축을 직접 일으킨다','방추내근섬유를 지배한다',
+    '골지힘줄기관을 지배한다','척수 뒤뿔에 세포체가 있다'],
+ a:2, e:'γ는 방추내근섬유를 지배하며 직접적인 근수축에는 기여하지 않고 근 길이·긴장도를 감지해 수축을 정교하게 조절합니다.'},
+
+{u:'motor', s:false, q:'신장반사(stretch reflex)에 대한 설명으로 옳지 않은 것은?',
+ o:['근방추가 신장수용기로 작용한다','단일시냅스 반사이다','대표적인 예가 무릎반사이다',
+    '길항근이 억제되는 상호억제가 나타난다','다중시냅스 반사이다'],
+ a:4, e:'신장반사는 사이신경 없이 연결되는 단일시냅스 반사입니다. 다중시냅스 반사는 골지힘줄반사와 굽힘근반사입니다.'},
+
+{u:'motor', s:false, q:'골지힘줄기관(Golgi tendon organ)에 대한 설명으로 옳은 것은?',
+ o:['근육의 길이 변화를 감지한다','근육과 건의 연결부위에 직렬로 위치한다','Ia 신경섬유가 연결된다',
+    '자극하면 근수축이 촉진된다','단일시냅스 반사를 일으킨다'],
+ a:1, e:'골지힘줄기관은 근육과 건의 연결부위에 직렬로 위치해 장력(tension)을 감지합니다(Ib 섬유). 과도한 장력 시 억제성 사이신경을 거쳐 α motor neuron을 억제하는 다중시냅스 반사입니다.'},
+
+{u:'motor', s:true, q:'운동겉질 영역과 역할의 연결로 옳은 것은?',
+ o:['전운동영역 — 운동의 순서 결정','보조운동영역 — 수립된 운동계획의 실행',
+    '1차 운동영역 — 운동의 구체적 내용과 방식','전전두엽 — 행위 결정',
+    '소뇌 — 운동 명령의 최종 실행'],
+ a:3, e:'행위 결정은 전전두엽, 구체적 내용·방식은 전운동영역, 순서 결정은 보조운동영역, 계획 실행은 1차 운동영역입니다. 최종 실행은 척수입니다.'},
+
+{u:'motor', s:false, q:'피라미드로(추체로)에 대한 설명으로 옳지 않은 것은?',
+ o:['대뇌피질 세포체에서 출발한다','연수추체에서 반대측으로 교차한다',
+    '수의적 운동 정보의 대부분이 이 경로를 지난다','자세 유지와 몸의 균형을 담당한다',
+    '원위근을 정교하게 조정한다'],
+ a:3, e:'자세·균형·걷기는 바깥피라미드로(추체외로)가 근위근을 조정하며 담당합니다. 피라미드로는 원위근의 정교한 수의운동을 담당합니다.'},
+
+{u:'motor', s:true, q:'소뇌의 기능으로 거리가 먼 것은?',
+ o:['운동이 정확하고 조화롭게 이루어지도록 한다','진행 중인 운동에 피드백을 제공한다',
+    '운동학습(motor learning) 능력을 가진다','신체의 균형과 자세를 유지한다','의식과 판단을 담당한다'],
+ a:4, e:'소뇌는 운동의 조정·피드백·학습·균형을 담당합니다. 의식·판단은 대뇌겉질의 기능입니다.'}
+];
+
+const KEY = 'bmeAnatomyQuiz.v1';
+let store = {ans:{}, unit:'all', idx:0, mode:'normal'};
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); if(p && typeof p==='object'){ store = Object.assign(store, p); } }
+  }catch(e){}
+  if(!store.ans || typeof store.ans!=='object') store.ans = {};
+  if(!UNITS.some(u=>u.id===store.unit)) store.unit='all';
+  if(typeof store.idx!=='number' || store.idx<0) store.idx=0;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+function list(){
+  if(store.mode==='wrong'){
+    return QUESTIONS.map((q,i)=>({q,i})).filter(o=> store.ans[o.i]!==undefined && store.ans[o.i]!==o.q.a);
+  }
+  if(store.unit==='all') return QUESTIONS.map((q,i)=>({q,i}));
+  return QUESTIONS.map((q,i)=>({q,i})).filter(o=> o.q.u===store.unit);
+}
+
+function stats(){
+  let done=0, right=0, wrong=0;
+  QUESTIONS.forEach((q,i)=>{
+    const a = store.ans[i];
+    if(a===undefined) return;
+    done++; if(a===q.a) right++; else wrong++;
+  });
+  const total = QUESTIONS.length;
+  return {done,right,wrong,total,rate: done? Math.round(right/done*100):null};
+}
+
+function unitName(id){ const u = UNITS.find(x=>x.id===id); return u?u.name:'전체'; }
+
+function renderChips(){
+  const wrap = document.getElementById('chips');
+  wrap.innerHTML='';
+  UNITS.forEach(u=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='chip'+(store.mode==='normal' && store.unit===u.id?' on':'');
+    b.textContent=u.name;
+    b.onclick=()=>{ store.mode='normal'; store.unit=u.id; store.idx=0; save(); render(); };
+    wrap.appendChild(b);
+  });
+  const wrongCount = stats().wrong;
+  const wb=document.createElement('button');
+  wb.type='button'; wb.className='chip'+(store.mode==='wrong'?' on':'');
+  wb.textContent='틀린 문제만'+(wrongCount?` (${wrongCount})`:'');
+  wb.onclick=()=>{ store.mode='wrong'; store.idx=0; save(); render(); };
+  wrap.appendChild(wb);
+}
+
+function renderStats(){
+  const s=stats();
+  document.getElementById('statDone').textContent=s.done;
+  document.getElementById('statTotal').textContent=s.total;
+  document.getElementById('statRight').textContent=s.right;
+  document.getElementById('statWrong').textContent=s.wrong;
+  document.getElementById('statRate').textContent = s.rate===null? '-' : s.rate+'%';
+  document.getElementById('barFill').style.width = (s.done/s.total*100)+'%';
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+function render(){
+  renderChips(); renderStats();
+  const app=document.getElementById('app');
+  const items=list();
+
+  if(!items.length){
+    if(store.mode==='wrong'){
+      app.innerHTML = `<div class="card done">
+        <div class="big">🎉</div>
+        <div class="msg"><b>틀린 문제가 없습니다.</b><br>모든 문항을 맞혔거나 아직 풀지 않았습니다.<br>전체 문제로 돌아가 이어서 풀어보세요.</div>
+        <div class="btns"><button class="btn" id="goAll" type="button">전체 문제 풀기</button></div>
+      </div>`;
+      document.getElementById('goAll').onclick=()=>{ store.mode='normal'; store.unit='all'; store.idx=0; save(); render(); };
+      return;
+    }
+    app.innerHTML = `<div class="card done"><div class="msg">이 단원에 문항이 없습니다.</div></div>`;
+    return;
+  }
+
+  if(store.idx >= items.length) store.idx = items.length-1;
+  if(store.idx < 0) store.idx = 0;
+  const {q,i} = items[store.idx];
+  const picked = store.ans[i];
+  const answered = picked !== undefined;
+  const correct = answered && picked === q.a;
+
+  const letters=['①','②','③','④','⑤'];
+  let html = `<div class="card">
+    <div class="qmeta">
+      <span class="pill">${unitName(q.u)}</span>
+      <span>${store.idx+1} / ${items.length}</span>
+      ${q.s?'<span class="star">★ PDF 별 표시</span>':''}
+    </div>
+    <div class="qtext">${q.q}</div>`;
+
+  q.o.forEach((opt,k)=>{
+    let cls='opt';
+    if(answered){
+      if(k===q.a) cls+=' correct';
+      else if(k===picked) cls+=' wrong';
+      else cls+=' dim';
+    }
+    html += `<button class="${cls}" type="button" data-k="${k}" ${answered?'disabled':''}>
+      <span class="num">${letters[k]}</span><span>${opt}</span></button>`;
+  });
+
+  html += `<div class="exp ${answered?(correct?'ok':'no'):''} ${answered?'show':''}">
+      <div class="t">${answered?(correct?'정답입니다 👍':'아쉽습니다 — 정답은 '+letters[q.a]+'번'):''}</div>
+      <div class="why">${answered?q.e:''}</div>
+    </div>`;
+
+  const lastQ = store.idx === items.length-1;
+  html += `<div class="navrow">
+      <button class="btn ghost" id="prevBtn" type="button" ${store.idx===0?'disabled':''}>이전</button>
+      <button class="btn" id="nextBtn" type="button">${lastQ?'결과 보기':'다음 문제'}</button>
+    </div>`;
+
+  if(answered){
+    html += `<div class="navrow"><button class="btn ghost wide" id="retryBtn" type="button">이 문제 다시 풀기</button></div>`;
+  }
+  html += `</div>`;
+  app.innerHTML = html;
+
+  app.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick=()=>{
+      const k=Number(btn.dataset.k);
+      store.ans[i]=k; save(); render();
+      if(k===q.a) toast('정답!');
+    };
+  });
+  const prev=document.getElementById('prevBtn');
+  if(prev) prev.onclick=()=>{ if(store.idx>0){ store.idx--; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  const next=document.getElementById('nextBtn');
+  next.onclick=()=>{
+    if(store.idx===items.length-1){ showResult(items); }
+    else { store.idx++; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  };
+  const retry=document.getElementById('retryBtn');
+  if(retry) retry.onclick=()=>{ delete store.ans[i]; save(); render(); };
+}
+
+function showResult(items){
+  const app=document.getElementById('app');
+  let right=0, done=0;
+  items.forEach(({q,i})=>{ const a=store.ans[i]; if(a!==undefined){ done++; if(a===q.a) right++; } });
+  const rate = done? Math.round(right/done*100):0;
+  const wrong = items.filter(({q,i})=> store.ans[i]!==undefined && store.ans[i]!==q.a).map(o=>o.i);
+
+  const words = rate>=90?'완벽에 가깝습니다. 시험장에서도 이 감각 그대로 가세요.':rate>=70?'합격권입니다. 틀린 문항만 다시 풀면 충분합니다.':'아직 여유가 있습니다. 틀린 문제 다시 풀기 + PDF 요약본 0장을 먼저 보세요.';
+
+  app.innerHTML = `<div class="card done">
+    <div class="big">${rate}%</div>
+    <div class="msg">${items.length}문항 중 <b>${right}문항</b> 정답 (푼 문항 ${done}개)<br>${words}</div>
+    <div class="btns">
+      ${wrong.length?`<button class="btn" id="wrongBtn" type="button">틀린 문제 다시 풀기 (${wrong.length})</button>`:''}
+      <button class="btn ghost" id="againBtn" type="button">이 단원 처음부터</button>
+      <button class="btn ghost" id="allBtn" type="button">전체 문제로</button>
+    </div>
+  </div>`;
+
+  const wb=document.getElementById('wrongBtn');
+  if(wb) wb.onclick=()=>{ store.mode='wrong'; store.idx=0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('againBtn').onclick=()=>{ store.mode='normal'; store.idx=0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('allBtn').onclick=()=>{ store.mode='normal'; store.unit='all'; store.idx=0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+
+document.getElementById('resetBtn').onclick=()=>{
+  if(!confirm('저장된 풀이 기록을 모두 지울까요?')) return;
+  store={ans:{}, unit:'all', idx:0, mode:'normal'};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  render(); toast('기록을 지웠습니다');
+};
+
+load(); render();
+</script>
+</body>
+</html>
