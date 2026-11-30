@@ -35,9 +35,13 @@
   .bar{height:5px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:11px;overflow:hidden}
   .bar>i{display:block;height:100%;width:0;background:#ffd166;border-radius:99px;transition:width .25s}
   .stats{display:flex;gap:12px;font-size:11px;margin-top:7px;opacity:.95;flex-wrap:wrap}
+  .hinner{max-width:680px;margin:0 auto}
   .stats b{font-size:12px}
 
   .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+  @media (min-width:700px){
+    .chips{flex-wrap:wrap;overflow:visible;justify-content:center}
+  }
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#41506b;border-radius:99px;
@@ -112,12 +116,14 @@
     </div>
     <button class="resetBtn" id="resetBtn" type="button">기록 초기화</button>
   </div>
-  <div class="bar"><i id="barFill"></i></div>
-  <div class="stats">
-    <span>진행 <b id="statDone">0</b>/<b id="statTotal">35</b></span>
-    <span>정답 <b id="statRight">0</b></span>
-    <span>오답 <b id="statWrong">0</b></span>
-    <span>정답률 <b id="statRate">-</b></span>
+  <div class="hinner">
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="stats">
+      <span>진행 <b id="statDone">0</b>/<b id="statTotal">35</b></span>
+      <span>정답 <b id="statRight">0</b></span>
+      <span>오답 <b id="statWrong">0</b></span>
+      <span>정답률 <b id="statRate">-</b></span>
+    </div>
   </div>
 </header>
 
