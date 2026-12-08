@@ -761,12 +761,13 @@ function list(){
 
 function stats(){
   let done=0, right=0, wrong=0;
-  QUESTIONS.forEach((q,i)=>{
+  const pool = (store.unit==='exam') ? EXAM40 : QUESTIONS;
+  pool.forEach((q,i)=>{
     const a = store.ans[qid(q,i)];
     if(a===undefined) return;
     done++; if(a===q.a) right++; else wrong++;
   });
-  const total = QUESTIONS.length;
+  const total = pool.length;
   return {done,right,wrong,total,rate: done? Math.round(right/done*100):null};
 }
 
@@ -783,7 +784,8 @@ function renderChips(){
     b.onclick=()=>{ store.mode='normal'; store.unit=u.id; store.idx=0; save(); render(); };
     wrap.appendChild(b);
   });
-  const wrongCount = stats().wrong;
+  let wrongCount = 0;
+  QUESTIONS.concat(EXAM40).forEach((q,i)=>{ const a=store.ans[qid(q,i)]; if(a!==undefined && a!==q.a) wrongCount++; });
   const wb=document.createElement('button');
   wb.type='button'; wb.className='chip'+(store.mode==='wrong'?' on':'');
   wb.textContent='틀린 문제만'+(wrongCount?` (${wrongCount})`:'');
